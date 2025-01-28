@@ -41,5 +41,13 @@ pipeline {
                 archiveArtifacts(artifacts: 'frontend/dist/frontend/*')
             }
         }
+		post {
+			success {
+				curl -X POST -H 'Content-type: application/json' \
+                    --data '{"chat_id": "-1002269307668", "text": "Бикейкин Антон собрал приложение."}' \
+                    https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
+			
+			}
+		}
     }
 }
