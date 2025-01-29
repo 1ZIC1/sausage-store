@@ -1,6 +1,5 @@
 build-backend-code-job:
-  stage:
-  - build
+  stage: build
   only:
     changes:
       - backend/**/*
