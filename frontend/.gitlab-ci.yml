@@ -10,6 +10,8 @@ build-frontend-code-job:
   artifacts:
     paths:
       - frontend/dist/frontend
+  needs:
+    - job: build-backend-code-job
 
 telegram-notification-frontend:
   stage: notify
