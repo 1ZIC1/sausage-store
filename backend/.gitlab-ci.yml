@@ -39,8 +39,8 @@ telegram-notification-backend:
            --data '{"chat_id": "-1002269307668", "text": "<test> собрал приложение." }' \
            https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
   rules:
-    - if: "$CI_PIPELINE_SOURCE == push"
-    - if: "$CI_COMMIT_MESSAGE =~ /send notification/"
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_MESSAGE =~ /send notification/
       when: on_success
   needs:
     - build-backend-code-job
