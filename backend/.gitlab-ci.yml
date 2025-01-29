@@ -1,5 +1,8 @@
 build-backend-code-job:
   stage: build
+  only:
+    change:
+      - backend/**/*
   script:
     - cd backend
     - mvn package
