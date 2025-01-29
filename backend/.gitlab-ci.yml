@@ -21,9 +21,10 @@ telegram-notification-backend:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push"'
     - if: '$CI_COMMIT_MESSAGE =~ /send notification/'
+      needs:
+        - build-backend-code-job
       when: on_success
-  needs:
-    - build-backend-code-job
+
 
 
 
