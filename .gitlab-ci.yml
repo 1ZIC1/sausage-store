@@ -1,3 +1,7 @@
+include:
+  - 'backend/.gitlab-ci.yml'
+  - 'frontend/.gitlab-ci.yml'
+
 #stages:
 #  - build
 #
@@ -19,5 +23,3 @@
 #    paths:
 #      - frontend/dist/frontend
 #
-include: 'backend/.gitlab-ci.yml';
-include: 'frontend/.gitlab-ci.yml';
