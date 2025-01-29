@@ -25,8 +25,8 @@ telegram-notification-frontend:
       - $CI_PIPELINE_SOURCE == "push"
       - $CI_COMMIT_MESSAGE =~ /send notification/
       - $CI_JOB_STATUS == "success"
-  needs:
-      - build-frontend-code-job
+#  needs:
+#      - build-frontend-code-job
 
 
 #build-frontend-code-job:
