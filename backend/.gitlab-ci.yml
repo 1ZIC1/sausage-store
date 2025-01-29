@@ -1,5 +1,7 @@
 build-backend-code-job:
-  stage: build
+  stage:
+    - build
+    - notify
   only:
     changes:
       - backend/**/*
@@ -9,3 +11,15 @@ build-backend-code-job:
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
+  variables:
+          - $CI_COMMIT_MESSAGE =~ /send notification/
+
+  telegram-notification-backend:
+    stage: notify
+    only:
+      changes:
+        - backend/**/*
+    script:
+      - curl <отправка вашего сообщения>
+    needs:
+      - build-backend-code-job
