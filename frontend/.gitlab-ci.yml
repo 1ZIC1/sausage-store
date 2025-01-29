@@ -10,7 +10,7 @@ build-frontend-code-job:
 
 
 
-  telegram-notification-backend:
+  telegram-notification-frontend:
     stage: notify
     script:
       - |
@@ -24,4 +24,4 @@ build-frontend-code-job:
         - $CI_COMMIT_MESSAGE =~ /send notification/
         - $CI_JOB_STATUS == "success"
     needs:
-      - job: build-backend-code-job
+      - job: build-frontend-code-job
