@@ -23,7 +23,7 @@ telegram-notification-backend:
     variables:
       - $CI_PIPELINE_SOURCE == "push"
       - $CI_COMMIT_MESSAGE =~ /send notification/
-      - $CI_JOB_STATUS == "success" # Это условие заменяет needs и when: on_success
+      - $CI_JOB_STATUS == "success"
   needs:
     - job: build-backend-code-job
 
