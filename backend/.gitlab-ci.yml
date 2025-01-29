@@ -1,7 +1,6 @@
 build-backend-code-job:
   stage:
   - build
-  - notify
   only:
     changes:
       - backend/**/*
@@ -11,27 +10,7 @@ build-backend-code-job:
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
-#  variables:
-#          - ""$CI_COMMIT_MESSAGE =~ /send notification/
 
-#  telegram-notification-backend:
-#    stage: notify
-#    script:
-#      -curl -X POST -H 'Content-type: application/json' \
-#      --data '{"chat_id": "-1002269307668", "text": "<test> собрал приложение." }' \
-#      https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
-#
-#
-#    rules:
-#      - if: $CI_PIPELINE_SOURCE = "push"
-#      - if: $CI_COMMIT_MESSAGE =~ /send notification/
-#        when: on_success
-#        only:
-#          changes:
-#            - frontend/**/*
-#
-#    needs:
-#      - build-backend-code-job
 
 telegram-notification-backend:
   stage: notify
@@ -46,3 +25,28 @@ telegram-notification-backend:
       when: on_success
   needs:
     - build-backend-code-job
+
+
+
+
+      #  variables:
+      #          - ""$CI_COMMIT_MESSAGE =~ /send notification/
+
+      #  telegram-notification-backend:
+      #    stage: notify
+      #    script:
+      #      -curl -X POST -H 'Content-type: application/json' \
+      #      --data '{"chat_id": "-1002269307668", "text": "<test> собрал приложение." }' \
+      #      https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
+      #
+      #
+      #    rules:
+      #      - if: $CI_PIPELINE_SOURCE = "push"
+      #      - if: $CI_COMMIT_MESSAGE =~ /send notification/
+      #        when: on_success
+      #        only:
+      #          changes:
+      #            - frontend/**/*
+      #
+    #    needs:
+    #      - build-backend-code-job
