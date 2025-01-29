@@ -1,7 +1,7 @@
 build-backend-code-job:
   stage: build
   only:
-    change:
+    changes:
       - backend/**/*
   script:
     - cd backend
