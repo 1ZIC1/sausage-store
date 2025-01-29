@@ -18,12 +18,13 @@ telegram-notification-backend:
       curl -X POST -H 'Content-type: application/json' \
            --data '{"chat_id": "-1002269307668", "text": "<test> собрал приложение." }' \
            https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-    - if: '$CI_COMMIT_MESSAGE =~ /send notification/'
-      needs:
-        - build-backend-code-job
-      when: on_success
+  only:
+    variables:
+      - $CI_PIPELINE_SOURCE == "push"
+      - $CI_COMMIT_MESSAGE =~ /send notification/
+      - $CI_JOB_STATUS == "success" # Это условие заменяет needs и when: on_success
+  needs:
+    - job: build-backend-code-job
 
 
 
