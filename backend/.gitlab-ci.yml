@@ -23,7 +23,7 @@ sonarqube-backend-sast:
     - mvn verify sonar:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
-      -Dsonar.login=${SONARQUBE_LOGIN} \
+      -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.qualitygate.wait=true \
       -Dsonar.projectName=${SONAR_PROJECT_NAME_BACK}
   needs:
