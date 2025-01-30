@@ -16,8 +16,8 @@ build-backend-code-job:
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
-    - ${CI_PROJECT_DIR}/.m2/repository
-  policy: pull
+    - .m2/repository
+  policy: pull-push
 
   sonarqube-backend-sast:
     stage: test
