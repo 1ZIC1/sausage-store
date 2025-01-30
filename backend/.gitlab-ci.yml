@@ -13,10 +13,7 @@ build-backend-code-job:
 #cache:
 #  paths:
 #    - ${CI_PROJECT_DIR}/.m2/repository
-cache:
-  key: ${SONAR_PROJECT_KEY_BACK}
-  paths:
-    - ${CI_PROJECT_DIR}/.m2/repository
+
 
   sonarqube-backend-sast:
     stage: test
@@ -30,7 +27,10 @@ cache:
     needs:
       - job: build-backend-code-job
 
-
+cache:
+  key: ${SONAR_PROJECT_KEY_BACK}
+  paths:
+    - ${CI_PROJECT_DIR}/.m2/repository
     #  script:
     #    - mvn sonar:sonar \
     #      -Dsonar.projectKey=${BACK_TOKKEN} \
