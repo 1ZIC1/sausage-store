@@ -75,7 +75,7 @@ sonarqube-backend-sast:
 #          policy: pull
 
 
-    #  script:
+    #  scrit:
     #    - mvn sonar:sonar \
     #      -Dsonar.projectKey=${BACK_TOKKEN} \
     #      -Dsonar.host.url=${BACK_URL} \
