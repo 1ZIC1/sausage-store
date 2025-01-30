@@ -15,6 +15,25 @@ cache:
     - ${CI_PROJECT_DIR}/.m2/repository
 
 
+  sonarqube-backend-sast:
+    stage: test
+    image: maven:3.8-openjdk-16
+    script:
+      -mvn verify sonar:sonar \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONARQUBE_LOGIN} \
+      -Dsonar.qualitygate.wait=true \
+    needs:
+      - job: build-backend-code-job
+
+
+    #  script:
+    #    - mvn sonar:sonar \
+    #      -Dsonar.projectKey=${BACK_TOKKEN} \
+    #      -Dsonar.host.url=${BACK_URL} \
+    #      -Dsonar.login=48a7cc4f9bdf8b9955ef2db01aaa5e89d78a2947
+
 
 
 #telegram-notification-backend:
