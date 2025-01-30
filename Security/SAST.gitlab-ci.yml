@@ -5,3 +5,28 @@
 #      -Dsonar.sources=. \
 #      -Dsonar.host.url=${Sonar_URL} \
 #      -Dsonar.login=${Sonar_TOKKEN_TOKEN}
+#
+#mvnsonar-scan:
+#stage:build
+#  script:
+# - mvn sonar:sonar \
+#  -Dsonar.projectKey=${BACK_TOKKEN}\
+#  -Dsonar.host.url=${BACK_URL}\
+#  -Dsonar.login=48a7cc4f9bdf8b9955ef2db01aaa5e89d78a2947
+
+
+sonarqube-scan:
+  stage: build
+  script:
+    - sonar-scanner -Dsonar.projectKey=my_project_key \
+      -Dsonar.sources=. \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONARQUBE_TOKEN}
+
+mvnsonar-scan:
+  stage: build
+  script:
+    - mvn sonar:sonar \
+      -Dsonar.projectKey=${BACK_TOKKEN} \
+      -Dsonar.host.url=${BACK_URL} \
+      -Dsonar.login=48a7cc4f9bdf8b9955ef2db01aaa5e89d78a2947
