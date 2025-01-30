@@ -16,7 +16,7 @@ build-backend-code-job:
 
 
   sonarqube-backend-sast:
-    stage: test
+    stages: test
     image: maven:3.8-openjdk-16
     script:
       -mvn verify sonar:sonar \
