@@ -16,7 +16,7 @@
 
 
 sonarqube-scan:
-  stage: build
+  stage: test
   script:
     - sonar-scanner -Dsonar.projectKey=my_project_key \
       -Dsonar.sources=. \
@@ -24,7 +24,7 @@ sonarqube-scan:
       -Dsonar.login=${SONARQUBE_TOKEN}
 
 mvnsonar-scan:
-  stage: build
+  stage: test
   script:
     - mvn sonar:sonar \
       -Dsonar.projectKey=${BACK_TOKKEN} \
