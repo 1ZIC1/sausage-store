@@ -1,6 +1,6 @@
 stages:
   - build
-#  - notify
+  - notify
   - test
 include:
   - 'backend/.gitlab-ci.yml'
