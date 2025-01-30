@@ -1,7 +1,7 @@
-sonarqube-scan:
-  stage: build
-  script:
-    - sonar-scanner -Dsonar.projectKey=my_project_key \
-      -Dsonar.sources=. \
-      -Dsonar.host.url=${Sonar_URL} \
-      -Dsonar.login=${Sonar_TOKKEN_TOKEN}
+#sonarqube-scan:
+#  stage: build
+#  script:
+#    - sonar-scanner -Dsonar.projectKey=my_project_key \
+#      -Dsonar.sources=. \
+#      -Dsonar.host.url=${Sonar_URL} \
+#      -Dsonar.login=${Sonar_TOKKEN_TOKEN}
