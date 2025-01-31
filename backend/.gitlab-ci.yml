@@ -9,15 +9,11 @@ build-backend-code-job:
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - ${CI_PROJECT_DIR}/.m2/repository
-    policy: pull-push
-    cache:
-      key: ${CI_COMMIT_REF_SLUG}
-      paths:
-        - backend/
+#  cache:
+#    key: ${CI_COMMIT_REF_SLUG}
+#    paths:
+#      - ${CI_PROJECT_DIR}/.m2/repository
+#    policy: pull-push
 
 sonarqube-backend-sast:
   stage: test
