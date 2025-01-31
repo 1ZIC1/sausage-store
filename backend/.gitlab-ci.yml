@@ -32,10 +32,11 @@ sonarqube-backend-sast:
   script:
     - cd backend
     - mvn verify sonar:sonar \
-      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.projectKey="va53tPAbKfP18s-NB-mz" \
       -Dsonar.host.url=${SONAR_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.qualitygate.wait=true
+
 #    - cd backend
 #    - mvn verify sonar:sonar \
 #      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
