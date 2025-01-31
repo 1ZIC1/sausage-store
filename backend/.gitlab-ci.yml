@@ -38,9 +38,9 @@ sonarqube-backend-sast:
       -Dsonar.qualitygate.wait=true \
       -Dsonar.projectName=${SONAR_PROJECT_NAME} \
   needs:
-    - job: build-backend-code-job
-  variables:
-    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
+    - build-backend-code-job
+#  variables:
+#    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
