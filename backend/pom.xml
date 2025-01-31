@@ -18,8 +18,8 @@
         <sonar.projectKey>test_manual</sonar.projectKey>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
 
-            <sonar.host.url>https://sonarqube.praktikum-services.ru</sonar.host.url>
-            <sonar.login>${SONAR_LOGIN}</sonar.login>
+<!--            <sonar.host.url>https://sonarqube.praktikum-services.ru</sonar.host.url>-->
+<!--            <sonar.login>${SONAR_LOGIN}</sonar.login>-->
     </properties>
     <dependencies>
         <dependency>
