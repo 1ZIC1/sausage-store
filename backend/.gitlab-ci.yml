@@ -36,7 +36,7 @@ sonarqube-backend-sast:
     - echo ${SONAR_PROJECT_NAME}
     - curl -I https://sonarqube.praktikum-services.ru
     - cd backend
-    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+    - mvn verify sonar:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
