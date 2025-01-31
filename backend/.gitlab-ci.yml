@@ -9,8 +9,8 @@ build-backend-code-job:
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
-cache:
-  paths:
+  cache:
+    paths:
     - ${CI_PROJECT_DIR}/.m2/repository
 
 
@@ -24,6 +24,28 @@ semgrep-sast:
     MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
   needs:
       - job: build-backend-code-job
+
+
+sonarqube-backend-sast:
+  stage: test
+  image: maven:3.8-openjdk-16
+  script:
+    - echo ${SONAR_PROJECT_KEY_BACK}
+    - echo ${SONARQUBE_URL}
+    - echo ${SONAR_LOGIN}
+    - echo ${SONAR_PROJECT_NAME}
+
+    - cd backend
+    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONAR_LOGIN} \
+      -Dsonar.projectName=${SONAR_PROJECT_NAME} \
+      -Dsonar.qualitygate.wait=true
+  needs:
+    - job: build-backend-code-job
+
+
 
 
 #sonarqube-backend-sast:
@@ -42,24 +64,6 @@ semgrep-sast:
 
 
 
-sonarqube-backend-sast:
-  stage: test
-  image: maven:3.8-openjdk-16
-  script:
-    - echo ${SONAR_PROJECT_KEY_BACK}
-    - echo ${SONARQUBE_URL}
-    - echo ${SONAR_LOGIN}
-    - echo ${SONAR_PROJECT_NAME}
-
-    - cd backend
-    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \ 
-      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-      -Dsonar.host.url=${SONARQUBE_URL} \
-      -Dsonar.login=${SONAR_LOGIN} \
-      -Dsonar.projectName=${SONAR_PROJECT_NAME} \
-      -Dsonar.qualitygate.wait=true \
-  needs:
-    - job: build-backend-code-job
 
 
 
