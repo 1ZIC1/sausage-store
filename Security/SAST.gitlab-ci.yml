@@ -19,7 +19,7 @@ semgrep-sast:
 #
 #mvnsonar-scan:
 #  stage: test
-#  script:
+#  script
 #    - mvn sonar:sonar \
 #      -Dsonar.projectKey=${BACK_TOKKEN} \
 #      -Dsonar.host.url=${BACK_URL} \
