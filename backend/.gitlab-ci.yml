@@ -41,7 +41,7 @@ sonarqube-backend-sast:
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
-#      -Dsonar.projectName=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.projectName=ANT_BB \
       -Dsonar.qualitygate.wait=true
   needs:
     - job: build-backend-code-job
