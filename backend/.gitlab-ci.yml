@@ -36,7 +36,7 @@ sonarqube-backend-sast:
     - echo ${SONAR_LOGIN}
     - curl -I ${SONARQUBE_URL}
     - cd backend
-    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389 \
+    - mvn verify sonar:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
