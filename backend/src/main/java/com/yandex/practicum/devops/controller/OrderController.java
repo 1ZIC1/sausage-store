@@ -79,8 +79,8 @@ public class OrderController {
             .getId())))
           .collect(Collectors.toList());
 
-        if (!CollectionUtils.isEmpty(list)) {
-            new ResourceNotFoundException("Product not found");
+//        if (!CollectionUtils.isEmpty(list)) {
+//            new ResourceNotFoundException("Product not found");
         }
     }
 
