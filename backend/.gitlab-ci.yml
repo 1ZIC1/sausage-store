@@ -37,6 +37,8 @@ sonarqube-backend-sast:
     policy: pull
 
 
+
+
 #  mvn sonar:sonar \
 #  -Dsonar.projectKey=va53tPAbKfP18s-NB-mz \
 #  -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
