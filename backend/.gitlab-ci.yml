@@ -11,10 +11,7 @@ build-backend-code-job:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
   cache:
     paths:
-    - ${CI_PROJECT_DIR}/.m2/repository
-    policy: pull
-
-
+      - ${CI_PROJECT_DIR}/.m2/repository
 
 
 semgrep-sast:
@@ -34,35 +31,67 @@ sonarqube-backend-sast:
     - echo ${SONAR_PROJECT_KEY_BACK}
     - echo ${SONARQUBE_URL}
     - echo ${SONAR_LOGIN}
-#    - echo ${SONAR_PROJECT_KEY}
-    - curl -I ${SONARQUBE_URL}
+    - echo ${SONAR_PROJECT_NAME}
     - cd backend
-    - mvn verify sonar:sonar \
+    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
-      -Dsonar.projectName=ANT_BB \
+      -Dsonar.projectName=anbik \
       -Dsonar.qualitygate.wait=true
   needs:
     - job: build-backend-code-job
+      artifacts: true
 
 
-
-
-
+#build-backend-code-job:
+#  stage: build
+#  only:
+#    changes:
+#      - backend/**/*
+#  script:
+#    - cd backend
+#    - mvn package
+#  artifacts:
+#    paths:
+#      - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
+#  cache:
+#    paths:
+#    - ${CI_PROJECT_DIR}/.m2/repository
+#    policy: pull
+#
+#
+#
+#
+#semgrep-sast:
+#  stage: test
+#  variables:
+#    COMPILE: "false"
+#    SAST_JAVA_VERSION: 11
+#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
+#  needs:
+#      - job: build-backend-code-job
+#
+#
 #sonarqube-backend-sast:
 #  stage: test
 #  image: maven:3.8-openjdk-16
 #  script:
+#    - echo ${SONAR_PROJECT_KEY_BACK}
+#    - echo ${SONARQUBE_URL}
+#    - echo ${SONAR_LOGIN}
+##    - echo ${SONAR_PROJECT_KEY}
+#    - curl -I ${SONARQUBE_URL}
 #    - cd backend
 #    - mvn verify sonar:sonar \
-#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK}\
-#      -Dsonar.host.url=${SONAR_URL} \
+#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+#      -Dsonar.host.url=${SONARQUBE_URL} \
 #      -Dsonar.login=${SONAR_LOGIN} \
+#      -Dsonar.projectName=ANT_BB \
 #      -Dsonar.qualitygate.wait=true
-#  cache:
-#    paths:
-#      - ${CI_PROJECT_DIR}/.m2/repository
+#  needs:
+#    - job: build-backend-code-job
+
 
 
 
