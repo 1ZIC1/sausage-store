@@ -38,7 +38,7 @@ sonarqube-backend-sast:
     - cd backend
     - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-      -Dsonar.host.url=${SONARQUBE_URL}:443 \
+      -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.projectName=${SONAR_PROJECT_NAME} \
       -Dsonar.qualitygate.wait=true
