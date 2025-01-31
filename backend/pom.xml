@@ -18,7 +18,7 @@
         <sonar.projectKey>test_manual</sonar.projectKey>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
 
-            <sonar.host.url>${SONAR_URL}</sonar.host.url>
+            <sonar.host.url>https://sonarqube.praktikum-services.ru</sonar.host.url>
             <sonar.login>${SONAR_LOGIN}</sonar.login>
     </properties>
     <dependencies>
