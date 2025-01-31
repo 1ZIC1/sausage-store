@@ -14,6 +14,8 @@ cache:
     - ${CI_PROJECT_DIR}/.m2/repository
 
 
+
+
 semgrep-sast:
   stage: test
   variables:
@@ -21,7 +23,16 @@ semgrep-sast:
     SAST_JAVA_VERSION: 11
     MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
   needs:
-      - build-backend-code-job
+      - job: build-backend-code-job
+
+    #semgrep-sast:
+#  stage: test
+#  variables:
+#    COMPILE: "false"
+#    SAST_JAVA_VERSION: 11
+#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
+#  needs:
+#      - job: build-backend-code-job
 
 #sonarqube-backend-sast:
 #  stage: test
