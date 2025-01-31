@@ -9,11 +9,11 @@ build-backend-code-job:
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - ${CI_PROJECT_DIR}/.m2/repository
-    policy: pull-push
+#  cache:
+#    key: ${CI_COMMIT_REF_SLUG}
+#    paths:
+#      - ${CI_PROJECT_DIR}/.m2/repository
+#    policy: pull-push
 
 sonarqube-backend-sast:
   stage: test
@@ -28,13 +28,13 @@ sonarqube-backend-sast:
 #      -Dsonar.projectName=${SONAR_PROJECT_NAME} \
   needs:
     - job: build-backend-code-job
-  variables:
-    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - ${CI_PROJECT_DIR}/.m2/repository
-    policy: pull
+#  variables:
+#    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
+#  cache:
+#    key: ${CI_COMMIT_REF_SLUG}
+#    paths:
+#      - ${CI_PROJECT_DIR}/.m2/repository
+#    policy: pull
 
 
 
