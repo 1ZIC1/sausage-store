@@ -25,7 +25,7 @@ sonarqube-backend-sast:
       -Dsonar.host.url=${SONAR_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.qualitygate.wait=true \
-      -Dsonar.projectName=${SONAR_PROJECT_NAME}
+      -Dsonar.projectName=${SONAR_PROJECT_NAME} \
   needs:
     - job: build-backend-code-job
   variables:
