@@ -12,6 +12,7 @@ build-backend-code-job:
   cache:
     paths:
     - ${CI_PROJECT_DIR}/.m2/repository
+    policy: pull
 
 
 
@@ -34,7 +35,7 @@ sonarqube-backend-sast:
     - echo ${SONARQUBE_URL}
     - echo ${SONAR_LOGIN}
     - echo ${SONAR_PROJECT_NAME}
-    - curl -I https://sonarqube.praktikum-services.ru
+    - curl -I -k https://sonarqube.praktikum-services.ru
     - cd backend
     - mvn verify sonar:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
@@ -44,6 +45,7 @@ sonarqube-backend-sast:
       -Dsonar.qualitygate.wait=true
   needs:
     - job: build-backend-code-job
+
 
 
 
