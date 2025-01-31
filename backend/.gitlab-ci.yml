@@ -34,7 +34,6 @@ sonarqube-backend-sast:
     - echo ${SONAR_PROJECT_KEY_BACK}
     - echo ${SONARQUBE_URL}
     - echo ${SONAR_LOGIN}
-    - echo ${SONAR_PROJECT_KEY}
     - curl -I ${SONARQUBE_URL}
     - cd backend
     - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389 \
