@@ -29,7 +29,7 @@ sonarqube-backend-sast:
   image: maven:3.8-openjdk-16
   script:
     - echo ${SONAR_PROJECT_KEY_BACK}
-    - echo ${SONARQUBE_URL}
+    - echo "https://sonarqube.praktikum-services.ru"
     - echo ${SONAR_LOGIN}
     - echo ${SONAR_PROJECT_NAME}
     - echo "Проверка доступности SonarQube..."
@@ -37,7 +37,7 @@ sonarqube-backend-sast:
     - cd backend
     - mvn verify sonar:sonar \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.host.url="https://sonarqube.praktikum-services.ru" \
       -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.projectName=anbik \
       -Dsonar.qualitygate.wait=true
