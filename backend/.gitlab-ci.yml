@@ -46,10 +46,10 @@ sonarqube-backend-sast:
   stage: test
   image: maven:3.8-openjdk-16
   script:
-    - echo "SONAR_PROJECT_KEY_BACK: ${SONAR_PROJECT_KEY_BACK}"
-    - echo "SONARQUBE_URL: ${SONARQUBE_URL}"
-    - echo "SONAR_LOGIN: ${SONAR_LOGIN}"
-    - echo "SONAR_PROJECT_NAME: ${SONAR_PROJECT_NAME}"
+    - echo ${SONAR_PROJECT_KEY_BACK}
+    - echo ${SONARQUBE_URL}
+    - echo ${SONAR_LOGIN}
+    - echo ${SONAR_PROJECT_NAME}
 
     - cd backend
     - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \ 
