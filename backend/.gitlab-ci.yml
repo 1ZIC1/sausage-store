@@ -38,7 +38,7 @@ sonarqube-backend-sast:
       -Dsonar.qualitygate.wait=true \
       -Dsonar.projectName=${SONAR_PROJECT_NAME} \
   needs:
-    - build-backend-code-job
+    - job: build-backend-code-job
 
 
 

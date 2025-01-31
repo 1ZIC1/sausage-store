@@ -9,8 +9,8 @@ include:
   - 'frontend/.gitlab-ci.yml'
   - template: Security/SAST.gitlab-ci.yml
 
-#variables:
-#  GIT_DEPTH: 0
+variables:
+  GIT_DEPTH: 0
 #stages:
 #  - build
 #
