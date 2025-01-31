@@ -2,7 +2,8 @@ stages:
   - build
   - test
 #  - notify
-
+variables:
+  GIT_DEPTH: 0
 include:
   - 'backend/.gitlab-ci.yml'
   - 'frontend/.gitlab-ci.yml'
