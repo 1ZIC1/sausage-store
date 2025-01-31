@@ -38,10 +38,10 @@ sonarqube-backend-sast:
     - curl -I ${SONARQUBE_URL}
     - cd backend
     - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389 \
-      -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
-      -Dsonar.projectName=${SONAR_PROJECT_KEY_BACK} \
+#      -Dsonar.projectName=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.qualitygate.wait=true
   needs:
     - job: build-backend-code-job
