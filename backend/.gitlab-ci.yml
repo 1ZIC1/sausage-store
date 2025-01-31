@@ -36,6 +36,12 @@ sonarqube-backend-sast:
       - ${CI_PROJECT_DIR}/.m2/repository
     policy: pull
 
+
+#  mvn sonar:sonar \
+#  -Dsonar.projectKey=va53tPAbKfP18s-NB-mz \
+#  -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
+#  -Dsonar.login=66a3e65d1c5c4ce6a530228354f91b17edf1aaa6
+
 #build-backend-code-job:
 #  stage: build
 #  only:
