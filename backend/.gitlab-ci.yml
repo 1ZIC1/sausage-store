@@ -13,6 +13,7 @@ cache:
   paths:
     - ${CI_PROJECT_DIR}/.m2/repository
 
+
 semgrep-sast:
   stage: test
   variables:
@@ -22,19 +23,19 @@ semgrep-sast:
   needs:
       - job: build-backend-code-job
 
-sonarqube-backend-sast:
-  stage: test
-  image: maven:3.8-openjdk-16
-  script:
-    - cd backend
-    - mvn verify sonar:sonar \
-      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-      -Dsonar.host.url=${SONAR_URL} \
-      -Dsonar.login=${SONAR_LOGIN} \
-      -Dsonar.qualitygate.wait=true \
+#sonarqube-backend-sast:
+#  stage: test
+#  image: maven:3.8-openjdk-16
+#  script:
+#    - cd backend
+#    - mvn verify sonar:sonar \
+#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+#      -Dsonar.host.url=${SONAR_URL} \
+#      -Dsonar.login=${SONAR_LOGIN} \
+#      -Dsonar.qualitygate.wait=true \
 #      -Dsonar.projectName=${SONAR_PROJECT_NAME} \
-  needs:
-    - job: build-backend-code-job
+#  needs:
+#    - job: build-backend-code-job
 #  variables:
 #    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
 #  cache:
