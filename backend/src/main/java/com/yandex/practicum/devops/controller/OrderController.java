@@ -71,16 +71,16 @@ public class OrderController {
         return new ResponseEntity<>(order, headers, HttpStatus.CREATED);
     }
 
-//    private void validateProductsExistence(List<OrderProductDto> orderProducts) {
-//        List<OrderProductDto> list = orderProducts
-//          .stream()
-//          .filter(op -> Objects.isNull(productService.getProduct(op
-//            .getProduct()
-//            .getId())))
-//          .collect(Collectors.toList());
-//
-//        if (!CollectionUtils.isEmpty(list)) {
-//            new ResourceNotFoundException("Product not found");
+    private void validateProductsExistence(List<OrderProductDto> orderProducts) {
+        List<OrderProductDto> list = orderProducts
+          .stream()
+          .filter(op -> Objects.isNull(productService.getProduct(op
+            .getProduct()
+            .getId())))
+          .collect(Collectors.toList());
+
+        if (!CollectionUtils.isEmpty(list)) {
+            new ResourceNotFoundException("Product not found");
         }
     }
 
