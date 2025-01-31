@@ -39,66 +39,11 @@ sonarqube-backend-sast:
       -Dsonar.projectName=${SONAR_PROJECT_NAME} \
   needs:
     - build-backend-code-job
-#  variables:
-#    MAVEN_CLI_OPTS: "-s .m2/settings.xml --batch-mode --errors --fail-at-end --show-version"
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - ${CI_PROJECT_DIR}/.m2/repository
-    policy: pull
 
 
 
 
-#  mvn sonar:sonar \
-#  -Dsonar.projectKey=va53tPAbKfP18s-NB-mz \
-#  -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
-#  -Dsonar.login=66a3e65d1c5c4ce6a530228354f91b17edf1aaa6
 
-#build-backend-code-job:
-#  stage: build
-#  only:
-#    changes:
-#      - backend/**/*
-#  script:
-#    - cd backend
-#    - mvn package
-#  artifacts:
-#    paths:
-#      - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
-#
-#cache:
-#  key: ${SONAR_PROJECT_KEY_BACK}
-#  paths:
-#    - ${CI_PROJECT_DIR}/.m2/repository
-#cache:
-#  paths:
-#    - ${CI_PROJECT_DIR}/.m2/repository
-
-
-#  sonarqube-backend-sast:
-#    stages: test
-#    image: maven:3.8-openjdk-16
-#    script:
-#      -mvn verify sonar:sonar \
-#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-#      -Dsonar.host.url=${SONARQUBE_URL} \
-#      -Dsonar.login=${SONARQUBE_LOGIN} \
-#      -Dsonar.qualitygate.wait=true \
-#    needs:
-#      - job: build-backend-code-job
-#        cache:
-#          key: ${CI_COMMIT_REF_SLUG}
-#          paths:
-#            - ${CI_PROJECT_DIR}/.m2/repository
-#          policy: pull
-
-
-    #  scrit:
-    #    - mvn sonar:sonar \
-    #      -Dsonar.projectKey=${BACK_TOKKEN} \
-    #      -Dsonar.host.url=${BACK_URL} \
-    #      -Dsonar.login=48a7cc4f9bdf8b9955ef2db01aaa5e89d78a2947
 
 
 
