@@ -30,11 +30,11 @@ sonarqube-backend-sast:
   script:
     - cd backend/
     - mvn clean verify sonar:sonar e -X \
-     -Dsonar.qualitygate.wait=true \
-     -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-     -Dsonar.host.url=${SONARQUBE_URL} \
-     -Dsonar.login=${SONAR_LOGIN} \
-     -Dsonar.projectName=${SONAR_PROJECT_NAME}
+     -D sonar.qualitygate.wait=true \
+     -D sonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+     -D sonar.host.url=${SONARQUBE_URL} \
+     -D sonar.login=${SONAR_LOGIN} \
+     -D sonar.projectName=${SONAR_PROJECT_NAME}
   needs:
     - job: build-backend-code-job
 
