@@ -19,6 +19,8 @@ sonarqube-frontend-sast:
     -Dsonar.sources=. \
     -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
     -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
+  needs:
+    - job: build-frontend-code-job
 
 #telegram-notification-frontend:
 #  stage: notify
