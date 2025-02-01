@@ -22,6 +22,9 @@ sonarqube-frontend-sast:
     - sonar-scanner.bat -D"sonar.projectKey=frontend_application" -D"sonar.sources=." -D"sonar.host.url=https://sonarqube.praktikum-services.ru" -D"sonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e"
   needs:
     - job: build-frontend-code-job
+
+
+
 #sonarqube-frontend-sast:
 #  stage: test
 #  script:
@@ -53,5 +56,4 @@ sonarqube-frontend-sast:
 
 #  needs:
 #      - build-frontend-code-job
-
 

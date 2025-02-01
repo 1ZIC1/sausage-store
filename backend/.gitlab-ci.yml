@@ -58,7 +58,6 @@ sonarqube-backend-sast:
 
 
 
-
 #telegram-notification-backend:
 #  stage: notify
 #  script:
