@@ -13,16 +13,6 @@ build-backend-code-job:
     paths:
       - ${CI_PROJECT_DIR}/.m2/repository
 
-
-#semgrep-sast:
-#  stage: test
-#  variables:
-#    COMPILE: "false"
-#    SAST_JAVA_VERSION: 11
-#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
-#  needs:
-#      - job: build-backend-code-job
-
 sonarqube-backend-sast:
   stage: test
   image: maven:3.8-openjdk-17
@@ -37,8 +27,18 @@ sonarqube-backend-sast:
       -Dsonar.host.url=${SONARQUBE_URL} \
       -Dsonar.login=${SONAR_LOGIN} \
       -Dsonar.projectName=${SONAR_PROJECT_NAME}
-  needs:
-    - job: build-backend-code-job
+#  needs:
+#    - job: build-backend-code-job
+#semgrep-sast:
+#  stage: test
+#  variables:
+#    COMPILE: "false"
+#    SAST_JAVA_VERSION: 11
+#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
+#  needs:
+#      - job: build-backend-code-job
+
+
 
 #sonarqube-backend-sast:
 #  stage: test
