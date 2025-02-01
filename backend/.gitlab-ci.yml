@@ -17,8 +17,7 @@ sonarqube-backend-sast:
   stage: test
   image: maven:3.8-openjdk-17
   cache:
-    paths:
-      - ~/.m2/repository/
+    key: ${CI_COMMIT_REF_SLUG}
   script:
     - cd backend/
     - mvn clean verify sonar:sonar \
