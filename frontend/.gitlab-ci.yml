@@ -31,11 +31,11 @@ sonarqube-frontend-sast:
   image: sonarsource/sonar-scanner-cli:latest
   script:
     - cd frontend
-    - sonar-scanner \
+    - sonar-scanner -D \
       -Dsonar.projectKey=frontend_application \
-      -Dsonar.sources=. \
       -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
-      -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
+      -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e \
+      -Dsonar.sources=./
   needs:
     - job: build-frontend-code-job
 
