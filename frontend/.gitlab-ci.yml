@@ -10,6 +10,9 @@ build-frontend-code-job:
   artifacts:
     paths:
       - frontend/dist/frontend
+  cache:
+    paths:
+    - frontend/node_modules/
 
 
 sonarqube-frontend-sast:
