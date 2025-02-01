@@ -19,8 +19,13 @@ sonarqube-backend-sast:
   cache:
     key: ${CI_COMMIT_REF_SLUG}
   script:
-    - cd backend/
-    - mvn verify sonar:sonar \ -Dsonar.qualitygate.wait=true \ -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \-Dsonar.host.url=${SONARQUBE_URL} \-Dsonar.login=${SONAR_LOGIN} \-Dsonar.projectName=${SONAR_PROJECT_NAME}
+    - |
+      cd backend/ && mvn clean verify sonar:sonar \
+      -Dsonar.qualitygate.wait=true \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONAR_LOGIN} \
+      -Dsonar.projectName=${SONAR_PROJECT_NAME}
 
 #  needs:
 #    - job: build-backend-code-job
