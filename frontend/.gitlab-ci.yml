@@ -13,6 +13,7 @@ build-frontend-code-job:
 
 
 sonarqube-frontend-sast:
+  stage: test
   script:
    - sonar-scanner \
     -Dsonar.projectKey=frontend_application \
