@@ -28,6 +28,7 @@ sonarqube-backend-sast:
   stage: test
   image: maven:3.8-openjdk-16
   script:
+    - cd backend/
     - mvn verify sonar:sonar /
      -Dsonar.qualitygate.wait=true /
      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} /
