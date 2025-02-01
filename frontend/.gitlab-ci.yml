@@ -11,6 +11,15 @@ build-frontend-code-job:
     paths:
       - frontend/dist/frontend
 
+
+sonarqube-frontend-sast:
+  script:
+    -sonar-scanner \
+    -Dsonar.projectKey=frontend_application \
+    -Dsonar.sources=. \
+    -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
+    -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
+
 #telegram-notification-frontend:
 #  stage: notify
 #  script:
