@@ -23,6 +23,22 @@ build-backend-code-job:
 #  needs:
 #      - job: build-backend-code-job
 
+sonarqube-backend-sast:
+  stage: test
+  image: maven:3.8-openjdk-17
+  cache:
+    paths:
+      - ~/.m2/repository/
+  script:
+    - cd backend/
+    - mvn clean verify sonar:sonar \
+      -Dsonar.qualitygate.wait=true \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONAR_LOGIN} \
+      -Dsonar.projectName=${SONAR_PROJECT_NAME}
+  needs:
+    - job: build-backend-code-job
 
 #sonarqube-backend-sast:
 #  stage: test
