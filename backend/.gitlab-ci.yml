@@ -35,7 +35,7 @@ sonarqube-backend-sast:
     - echo "Проверка доступности SonarQube..."
     - curl -I ${SONARQUBE_URL}
     - cd backend
-      mvn sonar:sonar \
+    - mvn verify sonar:sonar \
       -Dsonar.projectKey=Backend_Application \
       -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
       -Dsonar.login=b8551910640aff46d78b9736f642aab292e04749
