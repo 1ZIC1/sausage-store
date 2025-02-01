@@ -20,7 +20,7 @@ sonarqube-backend-sast:
     key: ${CI_COMMIT_REF_SLUG}
   script:
     - cd backend/
-    - mvn clean verify sonar:sonar \
+    - mvn verify sonar:sonar \
       -Dsonar.qualitygate.wait=true \
       -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
       -Dsonar.host.url=${SONARQUBE_URL} \
