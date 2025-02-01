@@ -54,3 +54,4 @@ telegram-notification-backend:
   needs:
       - sonarqube-backend-sast
 
+
