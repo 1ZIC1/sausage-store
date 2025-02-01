@@ -53,3 +53,4 @@ telegram-notification-backend:
       - $CI_JOB_STATUS == "success"
   needs:
       - sonarqube-backend-sast
+
