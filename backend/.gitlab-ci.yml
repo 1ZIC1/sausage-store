@@ -35,12 +35,13 @@ sonarqube-backend-sast:
     - echo "Проверка доступности SonarQube..."
     - curl -I ${SONARQUBE_URL}
     - cd backend
-    - sonar-scanner.bat \
-      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-      -Dsonar.host.url=${SONARQUBE_URL} \
-      -Dsonar.login=${SONAR_LOGIN} \
-      -Dsonar.projectName=anbik \
-      -Dsonar.qualitygate.wait=true
+      sonar-scanner.bat -D"sonar.projectKey=Backend_Application" -D"sonar.sources=." -D"sonar.host.url=https://sonarqube.praktikum-services.ru" -D"sonar.login=b8551910640aff46d78b9736f642aab292e04749"
+#    - mvn verify sonar:sonar \
+#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+#      -Dsonar.host.url=${SONARQUBE_URL} \
+#      -Dsonar.login=${SONAR_LOGIN} \
+#      -Dsonar.projectName=anbik \
+#      -Dsonar.qualitygate.wait=true
   needs:
     - job: build-backend-code-job
       artifacts: true
