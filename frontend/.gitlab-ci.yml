@@ -15,14 +15,27 @@ build-frontend-code-job:
     - frontend/node_modules/
 
 
+#sonarqube-frontend-sast:
+#  stage: test
+#  script:
+#   - sonar-scanner \
+#    -Dsonar.projectKey=frontend_application \
+#    -Dsonar.sources=. \
+#    -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
+#    -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
+#  needs:
+#    - job: build-frontend-code-job
+
 sonarqube-frontend-sast:
   stage: test
+  image: sonarsource/sonar-scanner-cli:latest
   script:
-   - sonar-scanner \
-    -Dsonar.projectKey=frontend_application \
-    -Dsonar.sources=. \
-    -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
-    -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
+    - cd frontend
+    - sonar-scanner \
+      -Dsonar.projectKey=frontend_application \
+      -Dsonar.sources=. \
+      -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
+      -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e
   needs:
     - job: build-frontend-code-job
 
