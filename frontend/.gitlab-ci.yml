@@ -14,7 +14,7 @@ build-frontend-code-job:
 
 sonarqube-frontend-sast:
   script:
-    -sonar-scanner \
+   - sonar-scanner \
     -Dsonar.projectKey=frontend_application \
     -Dsonar.sources=. \
     -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
