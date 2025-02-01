@@ -14,7 +14,18 @@ build-frontend-code-job:
     paths:
     - frontend/node_modules/
 
-
+sonarqube-frontend-sast:
+  stage: test
+  image: sonarsource/sonar-scanner-cli:latest
+  script:
+    - cd frontend
+    - sonar-scanner \
+      -Dsonar.projectKey=frontend_application \
+      -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
+      -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e \
+      -Dsonar.sources=./
+  needs:
+    - job: build-frontend-code-job
 #sonarqube-frontend-sast:
 #  stage: test
 #  script:
@@ -26,18 +37,7 @@ build-frontend-code-job:
 #  needs:
 #    - job: build-frontend-code-job
 
-sonarqube-frontend-sast:
-  stage: test
-  image: sonarsource/sonar-scanner-cli:latest
-  script:
-    - cd frontend
-    - sonar-scanner -D \
-      -Dsonar.projectKey=frontend_application \
-      -Dsonar.host.url=https://sonarqube.praktikum-services.ru \
-      -Dsonar.login=f2875ee8869789810e2a1cbddc941ead4e820b4e \
-      -Dsonar.sources=./
-  needs:
-    - job: build-frontend-code-job
+
 
 #telegram-notification-frontend:
 #  stage: notify
