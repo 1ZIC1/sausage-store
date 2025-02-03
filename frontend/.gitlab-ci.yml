@@ -35,17 +35,14 @@ telegram-notification-frontend:
   script:
     - |
       ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-frontend-code-job"
-      echo "ARTIFACT_URL: $ARTIFACT_URL"
       curl -X POST -H 'Content-type: application/json' \
-           --data "{\"chat_id\": \"-1002269307668\", \"text\": \"frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
-           https://api.telegram.org/bot5933756043:AAE8JLL5KIzgrNBeTP5e-1bkbJy4YRoeGjs/sendMessage
+           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"Frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
+           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
   only:
     variables:
       - $CI_PIPELINE_SOURCE == "push"
       - $CI_COMMIT_MESSAGE =~ /send notification/
       - $CI_JOB_STATUS == "success"
-
-
   needs:
       - sonarqube-frontend-sast
 
