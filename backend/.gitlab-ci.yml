@@ -5,7 +5,7 @@ build-backend-code-job:
       - backend/**/*
   script:
     - cd backend
-    - mvn package
+    - mvn clean package -Dmaven.repo.local=$CI_PROJECT_DIR/backend/.m2/repository
   artifacts:
     paths:
       - backend/target/sausage-store-0.0.1-SNAPSHOT.jar
@@ -52,7 +52,7 @@ telegram-notification-backend:
       - $CI_COMMIT_MESSAGE =~ /send notification/
       - $CI_JOB_STATUS == "success"
   needs:
-      - sonarqube-backend-sast
+    - job: build-backend-code-job
 
 
 
