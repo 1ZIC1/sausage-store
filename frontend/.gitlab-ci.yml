@@ -44,6 +44,6 @@ telegram-notification-frontend:
       - $CI_COMMIT_MESSAGE =~ /send notification/
       - $CI_JOB_STATUS == "success"
   needs:
-    - job: build-backend-code-job
+    - build-backend-code-job
 
 
