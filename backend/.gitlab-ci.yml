@@ -35,7 +35,8 @@ upload-backend-release:
   script:
     - cd backend
     - >
-       mvn deploy -DskipTests -s settings.xml
+       mvn deploy -DskipTests 
+      -s settings.xml
       -Dversion.application=${VERSION}
       -Dmaven.repo.local=${MAVEN_REPO_PATH}
 #    - cd backend
