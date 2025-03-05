@@ -3,6 +3,7 @@ stages:
   - test
   - notify
   - release
+  - module-pipelines
 
 
 include:
