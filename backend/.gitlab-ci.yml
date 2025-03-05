@@ -45,6 +45,7 @@ semgrep-sast:
 
 
 
+
 #telegram-notification-backend:
 #  stage: notify
 #  script:
