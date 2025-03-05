@@ -1,7 +1,6 @@
-stages:
-  - build
-  - test
-  - release
+#stages:
+#  - build
+#  - release
 
 build-frontend-code-job:
   stage: build
