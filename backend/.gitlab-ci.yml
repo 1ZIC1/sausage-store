@@ -44,62 +44,51 @@ upload-backend-release:
       -Dversion.application=${VERSION} 
       -Dmaven.repo.local=${MAVEN_REPO_PATH}
       
-      
+
+sonarqube-backend-sast:
+  stage: test
+  image: maven:3.8-openjdk-17
+  script:
+    - |
+      cd backend/ && mvn verify sonar:sonar \
+      -Dsonar.qualitygate.wait=true \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONAR_LOGIN} \
+      -Dsonar.projectName=${SONAR_PROJECT_NAME}
+  needs:
+    - job: build-backend-code-job
 
 
-
-
-#    - cd backend
-#    - >
-#      mvn deploy -DskipTests
-#      -Dmaven.repo.local=${CI_PROJECT_DIR}/.m2/repository
-#      -s settings.xml -Dversion.application=${VERSION}
-
-
-#sonarqube-backend-sast:
-#  stage: test
-#  image: maven:3.8-openjdk-17
-#  script:
-#    - |
-#      cd backend/ && mvn verify sonar:sonar \
-#      -Dsonar.qualitygate.wait=true \
-#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-#      -Dsonar.host.url=${SONARQUBE_URL} \
-#      -Dsonar.login=${SONAR_LOGIN} \
-#      -Dsonar.projectName=${SONAR_PROJECT_NAME}
-#  needs:
-#    - job: build-backend-code-job
-#
-#
-#semgrep-sast:
-#  stage: test
-#  variables:
-#    COMPILE: "false"
-#    SAST_JAVA_VERSION: 11
-#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
-#  needs:
-#      - job: build-backend-code-job
+semgrep-sast:
+  stage: test
+  variables:
+    COMPILE: "false"
+    SAST_JAVA_VERSION: 11
+    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
+  needs:
+      - job: build-backend-code-job
 
 
 
 
 
 
-#telegram-notification-backend:
-#  stage: notify
-#  script:
-#    - |
-#      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-backend-code-job"
-#      curl -X POST -H 'Content-type: application/json' \
-#           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"backend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
-#           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
-#  only:
-#    variables:
-#      - $CI_PIPELINE_SOURCE == "push"
-#      - $CI_COMMIT_MESSAGE =~ /send notification/
-#      - $CI_JOB_STATUS == "success"
-#  needs:
-#    - job: build-backend-code-job
+telegram-notification-backend:
+  stage: notify
+  script:
+    - |
+      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-backend-code-job"
+      curl -X POST -H 'Content-type: application/json' \
+           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"backend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
+           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
+  only:
+    variables:
+      - $CI_PIPELINE_SOURCE == "push"
+      - $CI_COMMIT_MESSAGE =~ /send notification/
+      - $CI_JOB_STATUS == "success"
+  needs:
+    - job: build-backend-code-job
 
 
 

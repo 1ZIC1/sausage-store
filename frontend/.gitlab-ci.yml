@@ -36,44 +36,36 @@ upload-frontend-release:
       ${NEXUS_REPO_URL}/${NEXUS_REPO_FRONTEND_NAME}/${VERSION}/sausage-store-${VERSION}.tar.gz
 
 
+sonarqube-frontend-sast:
+  stage: test
+  image: sonarsource/sonar-scanner-cli
+  script:
+   - |
+     cd frontend && sonar-scanner \
+       -Dsonar.projectKey=${SONAR_PROJECT_KEY_FRONT} \
+       -Dsonar.sources=. \
+       -Dsonar.host.url=${SONARQUBE_URL} \
+       -Dsonar.login=${SONAR_LOGIN_FRONT}
+  needs:
+    - job: build-frontend-code-job
 
 
 
-
-
-
-
-
-#sonarqube-frontend-sast:
-#  stage: test
-#  image: sonarsource/sonar-scanner-cli
-#  script:
-#   - |
-#     cd frontend && sonar-scanner \
-#       -Dsonar.projectKey=${SONAR_PROJECT_KEY_FRONT} \
-#       -Dsonar.sources=. \
-#       -Dsonar.host.url=${SONARQUBE_URL} \
-#       -Dsonar.login=${SONAR_LOGIN_FRONT}
-#  needs:
-#    - job: build-frontend-code-job
-
-
-
-#telegram-notification-frontend:
-#  stage: notify
-#  script:
-#    - |
-#      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-frontend-code-job"
-#      curl -X POST -H 'Content-type: application/json' \
-#           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"Frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
-#           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
-#  only:
-#    variables:
-#      - $CI_PIPELINE_SOURCE == "push"
-#      - $CI_COMMIT_MESSAGE =~ /send notification/
-#      - $CI_JOB_STATUS == "success"
-#  needs:
-#    - job: build-frontend-code-job
+telegram-notification-frontend:
+  stage: notify
+  script:
+    - |
+      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-frontend-code-job"
+      curl -X POST -H 'Content-type: application/json' \
+           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"Frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
+           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
+  only:
+    variables:
+      - $CI_PIPELINE_SOURCE == "push"
+      - $CI_COMMIT_MESSAGE =~ /send notification/
+      - $CI_JOB_STATUS == "success"
+  needs:
+    - job: build-frontend-code-job
 
 
 
