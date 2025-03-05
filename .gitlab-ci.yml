@@ -4,6 +4,7 @@ stages:
   - test
   - notify
   - release
+  - .pre
 
 frontend:
   stage: module-pipelines
