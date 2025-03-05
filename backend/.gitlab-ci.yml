@@ -1,6 +1,6 @@
-stages:
-  - build
-  - release
+#stages:
+#  - build
+#  - release
 
 build-backend-code-job:
   stage: build
@@ -66,9 +66,8 @@ semgrep-sast:
     COMPILE: "false"
     SAST_JAVA_VERSION: 11
     MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
-  trigger:
-    include:
-      - template: Security/SAST.gitlab-ci.yml
+  needs:
+      - job: build-backend-code-job
 
 
 
