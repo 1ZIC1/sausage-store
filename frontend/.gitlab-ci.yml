@@ -53,21 +53,21 @@ sonarqube-frontend-sast:
 
 
 
-telegram-notification-frontend:
-  stage: notify
-  script:
-    - |
-      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-frontend-code-job"
-      curl -X POST -H 'Content-type: application/json' \
-           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"Frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
-           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
-  only:
-    variables:
-      - $CI_PIPELINE_SOURCE == "push"
-      - $CI_COMMIT_MESSAGE =~ /send notification/
-      - $CI_JOB_STATUS == "success"
-  needs:
-    - job: build-frontend-code-job
+#telegram-notification-frontend:
+#  stage: notify
+#  script:
+#    - |
+#      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-frontend-code-job"
+#      curl -X POST -H 'Content-type: application/json' \
+#           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"Frontend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
+#           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
+#  only:
+#    variables:
+#      - $CI_PIPELINE_SOURCE == "push"
+#      - $CI_COMMIT_MESSAGE =~ /send notification/
+#      - $CI_JOB_STATUS == "success"
+#  needs:
+#    - job: build-frontend-code-job
 
 
 
