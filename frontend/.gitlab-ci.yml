@@ -3,6 +3,7 @@ stages:
   - release
   - test
   - notify
+  - deploy
 
 
 
