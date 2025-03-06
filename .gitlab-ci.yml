@@ -4,6 +4,8 @@ stages:
   - notify
   - release
   - module-pipelines
+  - deploy
+
 frontend:
   stage: module-pipelines
   trigger:
@@ -22,6 +24,18 @@ backend:
   only:
     changes:  # как только происходит изменение в папке backend, запускается дочерний пайплайн, который лежит в этой папке
       - backend/**/*
+
+deploy:
+  stage: deploy
+  before_script:
+    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 600 ~/.ssh
+  script:
+     - ssh ${DEV_USER}@${DEV_HOST} "id"
+
 
 #include:
 #  - 'backend/.gitlab-ci.yml'
