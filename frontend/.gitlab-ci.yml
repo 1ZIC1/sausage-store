@@ -42,6 +42,7 @@ upload-frontend-release:
       ${NEXUS_REPO_URL}/repository/${NEXUS_REPO_FRONTEND_NAME}/${VERSION}/sausage-store-${VERSION}.tar.gz
 
 
+
 sonarqube-frontend-sast:
   stage: test
   image: sonarsource/sonar-scanner-cli
