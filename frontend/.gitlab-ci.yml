@@ -42,6 +42,7 @@ upload-frontend-release:
 
 
 
+
 sonarqube-frontend-sast:
   stage: test
   image: sonarsource/sonar-scanner-cli
