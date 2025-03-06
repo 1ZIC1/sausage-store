@@ -1,8 +1,8 @@
-stages:
-  - build
-  - release
-  - test
-  - notify
+#stages:
+#  - build
+#  - release
+#  - test
+#  - notify
 
 
 build-backend-code-job:
