@@ -73,7 +73,7 @@ sonarqube-frontend-sast:
 
 
 
-deploy_frontend:
+deploy:
   stage: deploy
   before_script:
     # Установка SSH-клиента
