@@ -11,7 +11,7 @@ ExecStart=/usr/bin/java \
 -Dmyserver.bindAddr='127.0.0.1' \
 -Dmyserver.bindPort='8080' \
 -Dmyserver.hostName='Sausage-store' \
--jar '/home/jarservice/sausage-store.jar'
+-jar '/opt/sausage-store/bin/sausage-store-backend.jar'
 SuccessExitStatus=143
 
 [Install]
