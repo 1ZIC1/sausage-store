@@ -78,6 +78,7 @@ semgrep-sast:
 
 
 
+
 deploy:
   stage: deploy
   before_script:
