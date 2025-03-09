@@ -70,29 +70,19 @@ deploy:
     - chmod 644 ~/.ssh/known_hosts
   script:
      - ssh ${DEV_USER}@${DEV_HOST} "id"
+    # Скачиваем архив с Nexus
+     - curl -u ${NEXUS_REPO_USER}:${NEXUS_REPO_PASS} -o sausage-store-frontend.tar.gz "${NEXUS_REPO_URL}/${NEXUS_FRONTEND_NAME}/${VERSION}/sausage-store-frontend-${VERSION}.tar.gz"
+    # Копируем архив на сервер
+     - scp sausage-store-frontend.tar.gz ${DEV_USER}@${DEV_HOST}:/tmp/sausage-store-frontend.tar.gz
+    # Распаковываем архив на сервере
+     - ssh ${DEV_USER}@${DEV_HOST} "sudo rm -rf /opt/sausage-store/static/dist/frontend/* || true"
+     - ssh ${DEV_USER}@${DEV_HOST} "sudo tar -xzf /tmp/sausage-store-frontend.tar.gz -C /opt/sausage-store/static/dist/frontend"
+    # Останавливаем Nginx (если нужно)
+     - ssh ${DEV_USER}@${DEV_HOST} "sudo systemctl stop nginx || true"
+    # Перезапускаем Nginx
+     - ssh ${DEV_USER}@${DEV_HOST} "sudo systemctl start nginx"
 
 
-
-#deploy:
-#  stage: deploy
-#  before_script:
-#    # Установка SSH-клиента
-#    - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-#    - eval $(ssh-agent -s)
-#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-#    - mkdir -p ~/.ssh
-#    - chmod 600 ~/.ssh
-#    - echo "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
-#    - chmod 644 ~/.ssh/known_hosts
-#  script:
-#    # Останавливаем Nginx (если нужно)
-#    - ssh ${DEV_USER}@${DEV_HOST} "sudo systemctl stop nginx || true"
-#    # Копируем файлы фронтенда на сервер
-#    - scp -r ./frontend/dist/* ${DEV_USER}@${DEV_HOST}:${FRONTEND_PATH}
-#    # Перезапускаем Nginx
-#    - ssh ${DEV_USER}@${DEV_HOST} "sudo systemctl start nginx"
-#  only:
-#    - main
 
 
 #telegram-notification-frontend:
