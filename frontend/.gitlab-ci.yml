@@ -73,6 +73,7 @@ deploy:
   environment:
     name: staging-frontend
     url: http://std-038-03.praktikum-services.tech/
+
 #     - ssh ${DEV_USER}@${DEV_HOST} "id"
 #    # Скачиваем архив с Nexus
 #     - curl -u ${NEXUS_REPO_USER}:${NEXUS_REPO_PASS} -o sausage-store-frontend.tar.gz "${NEXUS_REPO_URL}/repository/${NEXUS_FRONTEND_NAME}/${VERSION}/sausage-store-frontend-${VERSION}.tar.gz"
