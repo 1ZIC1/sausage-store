@@ -71,7 +71,7 @@ deploy:
   script:
      - ssh ${DEV_USER}@${DEV_HOST} "id"
     # Скачиваем архив с Nexus
-     - curl -u ${NEXUS_REPO_USER}:${NEXUS_REPO_PASS} -o sausage-store-frontend.tar.gz "${NEXUS_REPO_URL}/${NEXUS_FRONTEND_NAME}/repository/${VERSION}/sausage-store-frontend-${VERSION}.tar.gz"
+     - curl -u ${NEXUS_REPO_USER}:${NEXUS_REPO_PASS} -o sausage-store-frontend.tar.gz "${NEXUS_REPO_URL}/repository/${NEXUS_FRONTEND_NAME}/${VERSION}/sausage-store-frontend-${VERSION}.tar.gz"
      - file sausage-store-frontend.tar.gz
     # Копируем архив на сервер
      - scp sausage-store-frontend.tar.gz ${DEV_USER}@${DEV_HOST}:/home/student/sausage-store-frontend.tar.gz
