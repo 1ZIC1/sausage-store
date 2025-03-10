@@ -79,6 +79,7 @@ deploy:
 
 
 
+
 #    # Распаковываем архив на сервере
 #     - ssh ${DEV_USER}@${DEV_HOST} "sudo rm -rf /opt/sausage-store/static/dist/frontend/* || true"
 #     - ssh ${DEV_USER}@${DEV_HOST} "sudo tar -xzf /tmp/sausage-store-frontend.tar.gz -C /opt/sausage-store/static/dist/frontend"
