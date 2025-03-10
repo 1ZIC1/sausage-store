@@ -51,34 +51,30 @@ upload-backend-release:
       -Dmaven.repo.local=${MAVEN_REPO_PATH}
       
 
-#sonarqube-backend-sast:
-#  stage: test
-#  image: maven:3.8-openjdk-17
-#  script:
-#    - |
-#      cd backend/ && mvn verify sonar:sonar \
-#      -Dsonar.qualitygate.wait=true \
-#      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
-#      -Dsonar.host.url=${SONARQUBE_URL} \
-#      -Dsonar.login=${SONAR_LOGIN} \
-#      -Dsonar.projectName=${SONAR_PROJECT_NAME}
-#  needs:
-#    - job: build-backend-code-job
-#
-#
-#semgrep-sast:
-#  stage: test
-#  script: echo "running test"
-#  variables:
-#    COMPILE: "false"
-#    SAST_JAVA_VERSION: 11
-#    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
-#  needs:
-#      - job: build-backend-code-job
+sonarqube-backend-sast:
+  stage: test
+  image: maven:3.8-openjdk-17
+  script:
+    - |
+      cd backend/ && mvn verify sonar:sonar \
+      -Dsonar.qualitygate.wait=true \
+      -Dsonar.projectKey=${SONAR_PROJECT_KEY_BACK} \
+      -Dsonar.host.url=${SONARQUBE_URL} \
+      -Dsonar.login=${SONAR_LOGIN} \
+      -Dsonar.projectName=${SONAR_PROJECT_NAME}
+  needs:
+    - job: build-backend-code-job
 
 
-
-
+semgrep-sast:
+  stage: test
+  script: echo "running test"
+  variables:
+    COMPILE: "false"
+    SAST_JAVA_VERSION: 11
+    MAVEN_REPO_PATH: ${CI_PROJECT_DIR}/.m2/repository
+  needs:
+      - job: build-backend-code-job
 
 
 
@@ -101,44 +97,21 @@ deploy:
       name: staging-backend
       url: http://std-038-03.praktikum-services.tech/
 
-#    - scp ./backend/sausage-store-backend.service ${DEV_USER}@${DEV_HOST}:/etc/systemd/system/sausage-store-backend.service
-    # Выполняем простую команду для проверки
-    # Скачиваем ранее собранный артефакт с Nexus. При этом необходимо заранее
-    # прописать креды от Nexus в переменные в настройке пайплайна
-#      - >
-#        curl -u ${NEXUS_REPO_USER}:${NEXUS_REPO_PASS}
-#        -o sausage-store-${VERSION}.jar
-#        ${NEXUS_REPO_URL}/${NEXUS_REPO_BACKEND_NAME}/com/yandex/practicum/devops/sausage-store/${VERSION}/sausage-store-${VERSION}.jar
-    # Запускаем бэкенд
-#      - java -jar sausage-store-${VERSION}.jar &
-
-
-
-
-
-
-
-
-
-
-
-
-
-#telegram-notification-backend:
-#  stage: notify
-#  script:
-#    - |
-#      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-backend-code-job"
-#      curl -X POST -H 'Content-type: application/json' \
-#           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"backend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
-#           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
-#  only:
-#    variables:
-#      - $CI_PIPELINE_SOURCE == "push"
-#      - $CI_COMMIT_MESSAGE =~ /send notification/
-#      - $CI_JOB_STATUS == "success"
-#  needs:
-#    - job: build-backend-code-job
+telegram-notification-backend:
+  stage: notify
+  script:
+    - |
+      ARTIFACT_URL="$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_SHA/download?job=build-backend-code-job"
+      curl -X POST -H 'Content-type: application/json' \
+           --data "{\"chat_id\": \"${CHAT_ID}\", \"text\": \"backend собрал Бик Антон. Артефакт доступен по ссылке: ${ARTIFACT_URL}\" }" \
+           https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
+  only:
+    variables:
+      - $CI_PIPELINE_SOURCE == "push"
+      - $CI_COMMIT_MESSAGE =~ /send notification/
+      - $CI_JOB_STATUS == "success"
+  needs:
+    - job: build-backend-code-job
 
 
 
