@@ -15,6 +15,7 @@ build-frontend-code-job:
     - frontend/node_modules/
 
 
+
 sonarqube-frontend-sast:
   stage: test
   image: sonarsource/sonar-scanner-cli
