@@ -16,12 +16,6 @@ build-backend-code-job:
       - backend/**/*
   script:
     - cd backend
-    - /kaniko/executor
-      -context "${CI_PROJECT_DIR}/backend"
-      -dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile"
-      -destination "${CI_REGISTRY_IMAGE}/sausage-backend:$CI_COMMIT_SHA"
-      -build-arg VERSION=$VERSION
-      -cache=true
     - >
     - mvn package -Dmaven.repo.local=$CI_PROJECT_DIR/backend/.m2/repository
      -Dversion.application=${VERSION}
@@ -51,11 +45,12 @@ upload-backend-release:
     - build-backend-code-job
   script:
     - cd backend
-    - >
-      mvn deploy -DskipTests 
-      -s settings.xml 
-      -Dversion.application=${VERSION} 
-      -Dmaven.repo.local=${MAVEN_REPO_PATH}
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}/backend"
+      --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}/sausage-backend:$CI_COMMIT_SHA"
+      --build-arg VERSION=$VERSION
+      --cache=true
       
 release:
   variables:
