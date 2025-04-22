@@ -99,6 +99,7 @@ semgrep-sast:
 deploy:
   stage: deploy
   before_script:
+    - apk add --no-cache openssh gettext
     #устанавливаем ssh-agent для удобства аутентификации по ssh
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
