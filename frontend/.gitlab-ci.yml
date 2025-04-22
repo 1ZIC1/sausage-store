@@ -37,6 +37,7 @@ upload-frontend-release:
   needs:
     - build-frontend-code-job
   script:
+    - apt-get update && apt-get install -y curl
     - cd frontend/dist
     - tar czvf sausage-store-${VERSION}.tar.gz frontend
     - /kaniko/executor
