@@ -97,6 +97,7 @@ semgrep-sast:
 
 
 
+
 deploy:
   stage: deploy
   image: alpine:3.18
