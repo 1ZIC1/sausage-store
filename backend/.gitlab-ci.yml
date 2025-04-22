@@ -10,20 +10,18 @@ stages:
 
 build-backend-code-job:
   stage: build
-  image:
-    name: gcr.io/kaniko-project/executor:v1.9.0-debug
-    entrypoint: [ "" ]
+  image: maven:3.8-openjdk-17
   only:
     changes:
       - backend/**/*
   script:
     - cd backend
     - /kaniko/executor
-      --context "${CI_PROJECT_DIR}/backend"
-      --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile"
-      --destination "${CI_REGISTRY_IMAGE}/sausage-backend:$CI_COMMIT_SHA"
-      --build-arg VERSION=$VERSION
-      --cache=true
+      -context "${CI_PROJECT_DIR}/backend"
+      -dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile"
+      -destination "${CI_REGISTRY_IMAGE}/sausage-backend:$CI_COMMIT_SHA"
+      -build-arg VERSION=$VERSION
+      -cache=true
     - >
     - mvn package -Dmaven.repo.local=$CI_PROJECT_DIR/backend/.m2/repository
      -Dversion.application=${VERSION}
