@@ -51,7 +51,6 @@ upload-frontend-release:
       
 upload-to-nexus:
       stage: release
-      image: alpine:3.18
       only:
         changes:
           - frontend/**/*
