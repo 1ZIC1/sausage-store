@@ -60,6 +60,7 @@ sonarqube-frontend-sast:
 
 deploy:
   stage: deploy
+  image: alpine:3.18
   before_script:
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
