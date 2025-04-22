@@ -7,5 +7,4 @@ sudo docker run --rm -d --name sausage-frontend \
      -p 8080:80 \
      -v /tmp/${CI_PROJECT_DIR}/frontend/default.conf:/etc/nginx/conf.d/default.conf \
      --network=sausage_network \
-     --restart=always \
      "${CI_REGISTRY_IMAGE}"/sausage-frontend:latest
