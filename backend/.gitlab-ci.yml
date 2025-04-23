@@ -10,6 +10,7 @@ stages:
 
 build-backend-code-job:
   stage: build
+  image: maven:3.8-openjdk-17
   only:
     changes:
       - backend/**/*
@@ -35,8 +36,12 @@ variables:
   JAVA_OPTS: -XX:MaxRAMPercentage=90
 
 
+
 upload-backend-release:
   stage: release
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    entrypoint: [ "" ]
   only:
     changes:
       - backend/**/*
@@ -44,14 +49,26 @@ upload-backend-release:
     - build-backend-code-job
   script:
     - cd backend
-    - >
-      mvn deploy -DskipTests 
-      -s settings.xml 
-      -Dversion.application=${VERSION} 
-      -Dmaven.repo.local=${MAVEN_REPO_PATH}
-      
-
-
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}/backend"
+      --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}/sausage-backend:$CI_COMMIT_SHA"
+      --build-arg VERSION=$VERSION
+      --cache=true
+release:
+  variables:
+    GIT_STRATEGY: none
+  image:
+    name: gcr.io/go-containerregistry/crane:debug
+    entrypoint: [ "" ]
+  cache: [ ]
+  stage: release
+  before_script:
+    - crane auth login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - crane tag $CI_REGISTRY_IMAGE/sausage-backend:$CI_COMMIT_SHA $VERSION
+  needs:
+    - upload-backend-release
 
 sonarqube-backend-sast:
   stage: test
@@ -80,9 +97,12 @@ semgrep-sast:
 
 
 
+
 deploy:
   stage: deploy
+  image: alpine:3.18
   before_script:
+    - apk add --no-cache openssh gettext
     #устанавливаем ssh-agent для удобства аутентификации по ssh
     - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
@@ -92,9 +112,12 @@ deploy:
     - chmod 600 ~/.ssh
     - echo "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
+
   script:
+      - envsubst < ./backend/deploy.sh|ssh ${DEV_USER}@${DEV_HOST}
       - scp ./backend/sausage-store-backend.service ${DEV_USER}@${DEV_HOST}:/home/student/sausage-store-backend.service
       - ssh ${DEV_USER}@${DEV_HOST} "export CURRENT_VERSION=${VERSION}; export VERSION=${VERSION}; export DEV_HOST=${DEV_HOST}; export NEXUS_REPO_URL=${NEXUS_REPO_URL}; export NEXUS_REPO_BACKEND_NAME=${NEXUS_REPO_BACKEND_NAME}; export NEXUS_REPO_USER=${NEXUS_REPO_USER}; export NEXUS_REPO_PASS=${NEXUS_REPO_PASS}; setsid /bin/bash -s" < ./backend/deploy.sh
+      - scp ./backend/deploy.sh ${DEV_USER}@${DEV_HOST}:/tmp/deploy_template.sh.sh
   environment:
       name: staging-backend
       url: http://std-038-03.praktikum-services.tech/
