@@ -8,7 +8,6 @@ services:
       SPRING_DATASOURCE_USERNAME: ${PSQL_USER}
       SPRING_DATASOURCE_PASSWORD: ${PSQL_PASSWORD}
       SPRING_DATASOURCE_URL: jdbc:postgresql://${PSQL_HOST}:${PSQL_PORT}/${PSQL_DBNAME}
-      SPRING_DATA_MONGODB_URI: ${REPORTS_MONGODB_URI}
     networks:
         - sausage-store
     healthcheck:
@@ -25,7 +24,6 @@ services:
       SPRING_DATASOURCE_USERNAME: ${PSQL_USER}
       SPRING_DATASOURCE_PASSWORD: ${PSQL_PASSWORD}
       SPRING_DATASOURCE_URL: jdbc:postgresql://${PSQL_HOST}:${PSQL_PORT}/${PSQL_DBNAME}
-      SPRING_DATA_MONGODB_URI: ${REPORTS_MONGODB_URI}
     networks:
       - sausage-store
     healthcheck:
