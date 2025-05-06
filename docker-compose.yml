@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  backend-blue:
+    image: gitlab.praktikum-services.ru:5050/std-038-03/sausage-store/sausage-backend:latest
+    container_name: blue
+    environment:
+      SPRING_DATASOURCE_USERNAME: ${PSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${PSQL_PASSWORD}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${PSQL_HOST}:${PSQL_PORT}/${PSQL_DBNAME}
+      SPRING_DATA_MONGODB_URI: ${REPORTS_MONGODB_URI}
+    networks:
+        - sausage-store
+    healthcheck:
+      test: curl --fail -s http://localhost:8080/<health check endpoint>
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 6
+
+  backend-green:
+    image: gitlab.praktikum-services.ru:5050/std-038-03/sausage-store/sausage-backend:latest
+    container_name: green
+    environment:
+      SPRING_DATASOURCE_USERNAME: ${PSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${PSQL_PASSWORD}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${PSQL_HOST}:${PSQL_PORT}/${PSQL_DBNAME}
+      SPRING_DATA_MONGODB_URI: ${REPORTS_MONGODB_URI}
+    networks:
+      - sausage-store
+    healthcheck:
+      test: curl --fail -s http://localhost:8080/<health check endpoint>
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 6
