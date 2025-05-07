@@ -5,10 +5,10 @@ COPY ./src ./src
 COPY *.xml ./
 
 # Устанавливаем curl через apk (Alpine Linux)
-RUN wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
-    && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true \
-    && apk update \
-    && apk install curl
+RUN apt-get update && \
+    apt-get install -y curl && \
+    wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
+    && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
 # шаг релиза
 FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
 ARG VERSION=${VERSION}
