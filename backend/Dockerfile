@@ -4,26 +4,25 @@ WORKDIR /usr/src/app
 COPY ./src ./src
 COPY *.xml ./
 
-
-RUN wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
+# Устанавливаем curl через apk (Alpine Linux)
+RUN apk add --no-cache curl && \
+    wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
 # шаг релиза
-
-FROM eclipse-temurin:17-jre-focal
+FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
-RUN apt-get update && \
-        apt-get install -y curl && \
-        rm -rf /var/lib/apt/lists/* && \
-    keytool -importcert -file YandexInternalRootCA.crt \
+RUN keytool -importcert -file YandexInternalRootCA.crt \
     -alias yandex -cacerts -storepass changeit -noprompt \
     && rm -rf YandexInternalRootCA.crt \
     && addgroup --system jaruser \
     && adduser -S -s /bin/false -G jaruser jaruser -D -H
-COPY --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
-RUN chown jaruser:jaruser sausage-store.jar
+COPY --chown=jaruser:jaruser \
+     --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
+
+COPY --from=builder /usr/bin/curl /usr/bin/curl
+
 EXPOSE 8080
 USER jaruser
 ENTRYPOINT ["java", "-jar", "-Dmyserver.bindPort=8080", "/app/sausage-store.jar"]
-
