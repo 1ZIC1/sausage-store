@@ -13,13 +13,13 @@ FROM bellsoft/liberica-runtime-debian:17
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
-RUN apt-get update && \
-    apt-get install -y curl && \
-    keytool -importcert -file YandexInternalRootCA.crt \
+RUN keytool -importcert -file YandexInternalRootCA.crt \
     -alias yandex -cacerts -storepass changeit -noprompt \
     && rm -rf YandexInternalRootCA.crt \
     && addgroup --system jaruser \
     && adduser -S -s /bin/false -G jaruser jaruser -D -H
+
+COPY --from=builder /usr/bin/curl /usr/bin/curl
 COPY --chown=jaruser:jaruser \
      --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
 EXPOSE 8080
