@@ -22,6 +22,12 @@ COPY --chown=jaruser:jaruser \
      --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
 
 COPY --from=builder /usr/bin/curl /usr/bin/curl
+COPY --from=builder /usr/bin/curl /usr/bin/curl
+COPY --from=builder /lib/libcurl.so.4 /lib/
+COPY --from=builder /lib/libssl.so.3 /lib/
+COPY --from=builder /lib/libcrypto.so.3 /lib/
+COPY --from=builder /lib/libz.so.1 /lib/
+COPY --from=builder /lib/libc.musl-x86_64.so.1 /lib/
 
 EXPOSE 8080
 USER jaruser
