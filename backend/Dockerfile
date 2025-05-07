@@ -5,8 +5,7 @@ COPY ./src ./src
 COPY *.xml ./
 
 # Устанавливаем curl через apk (Alpine Linux)
-RUN apt-get update && \
-    apt-get install -y curl && \
+RUN apk add --no-cache curl && \
     wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
 # шаг релиза
