@@ -4,7 +4,7 @@ WORKDIR /usr/src/app
 COPY ./src ./src
 COPY *.xml ./
 
-# Устанавливаем curl через apk (Alpine Linux)
+
 RUN apk add --no-cache curl && \
     wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
@@ -13,7 +13,8 @@ FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
-RUN keytool -importcert -file YandexInternalRootCA.crt \
+RUN apk add --no-cache curl ca-certificates ca-certificates-bundle && apk del --no-cache apk-tools \
+    keytool -importcert -file YandexInternalRootCA.crt \
     -alias yandex -cacerts -storepass changeit -noprompt \
     && rm -rf YandexInternalRootCA.crt \
     && addgroup --system jaruser \
