@@ -8,12 +8,13 @@ COPY *.xml ./
 RUN apk add --no-cache curl && \
     wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
-# шаг релиза
-FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
+
+
+FROM bellsoft/liberica-runtime-container:jdk-17-stream-musl
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
-RUN apk add --no-cache curl ca-certificates ca-certificates-bundle && apk del --no-cache apk-tools \
+RUN apk add --no-cache curl\
     keytool -importcert -file YandexInternalRootCA.crt \
     -alias yandex -cacerts -storepass changeit -noprompt \
     && rm -rf YandexInternalRootCA.crt \
