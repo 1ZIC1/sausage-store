@@ -3,7 +3,7 @@ ARG VERSION=${VERSION}
 WORKDIR /usr/src/app
 COPY ./src ./src
 COPY *.xml ./
-RUN mkdir -p /var/logs/app && mkdir -p /var/reports
+
 
 RUN apk add --no-cache curl && \
     wget -O YandexInternalRootCA.crt https://storage.yandexcloud.net/cloud-certs/CA.pem \
@@ -15,7 +15,7 @@ ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
 
-
+RUN mkdir -p /var/logs/app && mkdir -p /var/reports
 RUN apk add --no-cache curl
 
 
