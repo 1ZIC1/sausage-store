@@ -15,11 +15,8 @@ ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
 
-RUN echo "https://dl-cdn.alpinelinux.org/alpine/v3.18/main " > /etc/apk/repositories && \
-    echo "https://dl-cdn.alpinelinux.org/alpine/v3.18/community " >> /etc/apk/repositories
 
-
-RUN apk add --no-cache curl openjdk17-jre-base
+RUN apk add --no-cache curl
 
 
 RUN keytool -importcert -file YandexInternalRootCA.crt \
@@ -32,7 +29,7 @@ RUN keytool -importcert -file YandexInternalRootCA.crt \
 COPY --chown=jaruser:jaruser \
      --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
 
-COPY --from=builder /usr/bin/curl /usr/bin/curl
+
 
 EXPOSE 8080
 USER jaruser
