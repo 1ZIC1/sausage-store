@@ -10,7 +10,7 @@ RUN apk add --no-cache curl && \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
 
 
-FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
+FROM eclipse-temurin:17-jre-alpine
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
