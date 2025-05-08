@@ -10,16 +10,25 @@ RUN apk add --no-cache curl && \
     && mvn package -Dversion.application=${VERSION} -Dmaven.test.skip=true
 
 
-FROM bellsoft/liberica-runtime-container:jdk-17-stream-musl
+FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
 ARG VERSION=${VERSION}
 WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
-RUN apk add --no-cache curl &&\
-    keytool -importcert -file YandexInternalRootCA.crt \
+
+RUN echo "https://dl-cdn.alpinelinux.org/alpine/v3.18/main " > /etc/apk/repositories && \
+    echo "https://dl-cdn.alpinelinux.org/alpine/v3.18/community " >> /etc/apk/repositories
+
+
+RUN apk add --no-cache curl openjdk17-jre-base
+
+
+RUN keytool -importcert -file YandexInternalRootCA.crt \
     -alias yandex -cacerts -storepass changeit -noprompt \
     && rm -rf YandexInternalRootCA.crt \
     && addgroup --system jaruser \
     && adduser -S -s /bin/false -G jaruser jaruser -D -H
+
+
 COPY --chown=jaruser:jaruser \
      --from=builder /usr/src/app/target/sausage-store-${VERSION}.jar ./sausage-store.jar
 
