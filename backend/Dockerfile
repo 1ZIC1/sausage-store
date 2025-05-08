@@ -16,6 +16,7 @@ WORKDIR /app
 COPY --from=builder /usr/src/app/YandexInternalRootCA.crt .
 
 RUN mkdir -p /var/logs/app && mkdir -p /var/reports
+RUN chmod -R 777 /var/logs /var/reports
 RUN apk add --no-cache curl
 
 
