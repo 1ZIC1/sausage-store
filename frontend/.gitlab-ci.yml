@@ -88,7 +88,6 @@ sonarqube-frontend-sast:
        -Dsonar.login=${SONAR_LOGIN_FRONT}
   needs:
     - job: build-frontend-code-job
-
 deploy:
   stage: deploy
   image: alpine:3.18

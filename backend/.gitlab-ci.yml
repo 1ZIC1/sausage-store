@@ -120,7 +120,6 @@ deploy:
       - docker --context remote compose --env-file deploy.env up backend-blue -d --pull "always" --force-recreate
       - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
 
-
   environment:
       name: staging-backend
       url: http://std-038-03.praktikum-services.tech/
