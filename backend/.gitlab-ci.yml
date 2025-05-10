@@ -121,7 +121,9 @@ deploy:
       - echo "SPRING_DATASOURCE_PASSWORD=${PSQL_PASSWORD}" >> deploy.env
       - echo "REPORT_PATH=/var/www-data/htdocs" >> deploy.env
       - ACTIVE_CONTAINER=$(docker --context remote ps --filter "name=backend" --format "{{.Names}}" | grep -E "backend-blue|backend-green" | head -n1 || echo "")
-
+      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+      - docker --context remote compose --env-file deploy.env up backend-blue -d --pull "always" --force-recreate
+      - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
         # Определяем стратегию развертывания
       - if [[ "$ACTIVE_CONTAINER" == *"blue"* ]]; then
         TARGET="green";
@@ -157,11 +159,6 @@ deploy:
         # Проверяем результат
       - echo "Current containers:"
       - docker --context remote ps --filter "name=backend" --format "table {{.Names}}\t{{.Status}}"
-
-
-      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-      - docker --context remote compose --env-file deploy.env up backend-blue -d --pull "always" --force-recreate
-      - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
 
   environment:
       name: staging-backend
