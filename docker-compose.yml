@@ -1,5 +1,6 @@
 version: "3.8"
 
+
 services:
   backend-blue:
     image: gitlab.praktikum-services.ru:5050/std-038-03/sausage-store/sausage-backend:latest
