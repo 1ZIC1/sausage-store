@@ -126,43 +126,6 @@ deploy:
       - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
 
 
-
-      - ACTIVE_CONTAINER=$(ssh ${DEV_USER}@${DEV_HOST} "docker ps -f 'name=backend-' --format '{{.Status}} {{.Names}}' | grep Up | awk '{print \$2}'")
-      - |
-          if [[ "$ACTIVE_CONTAINER" == *"blue"* ]]; then
-            TARGET="green"
-            OLD="blue"
-          else
-            TARGET="blue"
-            OLD="green"
-          fi
-
-      - echo "Deploying to $TARGET container"
-
-      - docker --context remote compose --env-file deploy.env up -d --pull always --force-recreate backend-$TARGET
-
-      - echo "Waiting for $TARGET to become healthy..."
-
-      - |
-          HEALTH=""
-          for i in {1..10}; do
-            HEALTH=$(docker --context remote inspect --format '{{.State.Health.Status}}' backend-$TARGET 2>/dev/null)
-            if [ "$HEALTH" = "healthy" ]; then
-              echo "Container backend-$TARGET is healthy!"
-              break
-            fi
-            echo "Waiting... (attempt $i/10)"
-            sleep 5
-          done
-          
-          if [ "$HEALTH" != "healthy" ]; then
-            echo "ERROR: Container backend-$TARGET did not become healthy in время."
-            exit 1
-          fi
-
-      - echo "Stopping old container: $OLD"
-      - docker --context remote compose stop backend-$OLD || true
-
   environment:
       name: staging-backend
       url: http://std-038-03.praktikum-services.tech/
