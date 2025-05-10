@@ -136,11 +136,6 @@ deploy:
           # Если ни один контейнер не запущен, начинаем с blue
           export TARGET="blue"
         fi
-
-    # Выводим информацию для отладки
-      - echo "Current target: $TARGET"
-      - echo "Current old: ${OLD:-none}"
-
     # Развертываем новый контейнер
       - docker --context remote compose --env-file deploy.env up backend-$TARGET -d --pull always --force-recreate
 
