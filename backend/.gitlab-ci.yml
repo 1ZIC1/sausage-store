@@ -162,6 +162,7 @@ deploy:
       name: staging-backend
       url: http://std-038-03.praktikum-services.tech/
 
+
 telegram-notification-backend:
   stage: notify
   script:
