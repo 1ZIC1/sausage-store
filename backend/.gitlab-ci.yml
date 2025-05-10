@@ -120,6 +120,45 @@ deploy:
       - echo "SPRING_DATASOURCE_USERNAME=${PSQL_USER}" >> deploy.env
       - echo "SPRING_DATASOURCE_PASSWORD=${PSQL_PASSWORD}" >> deploy.env
       - echo "REPORT_PATH=/var/www-data/htdocs" >> deploy.env
+      - ACTIVE_CONTAINER=$(docker --context remote ps --filter "name=backend" --format "{{.Names}}" | grep -E "backend-blue|backend-green" | head -n1 || echo "")
+
+        # Определяем стратегию развертывания
+      - if [[ "$ACTIVE_CONTAINER" == *"blue"* ]]; then
+        TARGET="green";
+        OLD="blue";
+        else
+        TARGET="blue";
+        OLD="green";
+        fi
+        
+        # Развертываем новый контейнер
+      - echo "Deploying to $TARGET container"
+      - docker --context remote compose --env-file deploy.env up backend-$TARGET -d --pull always --force-recreate
+        
+        # Ждем пока контейнер станет healthy
+      - echo "Waiting for $TARGET to become healthy..."
+        - |
+        for i in {1..10}; do
+        HEALTH=$(docker --context remote inspect --format "{{.State.Health.Status}}" backend-$TARGET)
+        if [ "$HEALTH" = "healthy" ]; then
+        echo "Container backend-$TARGET is healthy!"
+        break
+        fi
+        sleep 5
+        echo "Waiting... (attempt $i/10)"
+        done
+        
+        # Останавливаем старый контейнер
+      - if [ -n "$OLD" ]; then
+        echo "Stopping old container backend-$OLD";
+        docker --context remote compose stop backend-$OLD;
+        fi
+        
+        # Проверяем результат
+      - echo "Current containers:"
+      - docker --context remote ps --filter "name=backend" --format "table {{.Names}}\t{{.Status}}"
+
+
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
       - docker --context remote compose --env-file deploy.env up backend-blue -d --pull "always" --force-recreate
       - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
