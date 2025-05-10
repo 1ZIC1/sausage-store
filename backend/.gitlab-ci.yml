@@ -137,13 +137,13 @@ deploy:
             OLD="green"
           fi
 
-        - echo "Deploying to $TARGET container"
+      - echo "Deploying to $TARGET container"
 
-        - docker --context remote compose --env-file deploy.env up -d --pull always --force-recreate backend-$TARGET
+      - docker --context remote compose --env-file deploy.env up -d --pull always --force-recreate backend-$TARGET
 
-        - echo "Waiting for $TARGET to become healthy..."
+      - echo "Waiting for $TARGET to become healthy..."
 
-        - |
+      - |
           HEALTH=""
           for i in {1..10}; do
             HEALTH=$(docker --context remote inspect --format '{{.State.Health.Status}}' backend-$TARGET 2>/dev/null)
@@ -160,8 +160,8 @@ deploy:
             exit 1
           fi
 
-        - echo "Stopping old container: $OLD"
-        - docker --context remote compose stop backend-$OLD || true
+      - echo "Stopping old container: $OLD"
+      - docker --context remote compose stop backend-$OLD || true
 
   environment:
       name: staging-backend
