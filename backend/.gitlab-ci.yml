@@ -102,6 +102,7 @@ semgrep-sast:
 
 
 
+
 deploy:
   stage: deploy
   image: docker:24.0.7-alpine3.19
