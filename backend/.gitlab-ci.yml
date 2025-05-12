@@ -123,8 +123,6 @@ deploy:
       - echo "REPORT_PATH=/var/www-data/htdocs" >> deploy.env
       - ACTIVE_CONTAINER=$(docker --context remote ps --filter "name=backend" --format "{{.Names}}" | grep -E "backend-blue|backend-green" | head -n1 || echo "")
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-      - docker --context remote compose --env-file deploy.env up backend-blue -d --pull "always" --force-recreate
-      - docker --context remote compose --env-file deploy.env up backend-green -d --pull "always" --force-recreate
 
       - >
         if docker --context remote ps --format '{{.Names}}' | grep -q 'backend-blue'; then
