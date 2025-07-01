@@ -5,6 +5,7 @@ stages:
   - notify
   - deploy
 
+
 build-frontend-code-job:
   stage: build
   only:
