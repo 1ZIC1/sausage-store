@@ -115,7 +115,6 @@ deploy:
 
 
 
-
 telegram-notification-frontend:
   stage: notify
   script:
